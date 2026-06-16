@@ -1,0 +1,1 @@
+const CACHE_NAME='brandon-finance-networth-v1';const FILES_TO_CACHE=['./','./index.html','./manifest.json','./icon.svg'];self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(FILES_TO_CACHE)))});self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});

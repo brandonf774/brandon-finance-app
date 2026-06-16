@@ -1,0 +1,16 @@
+{
+  "name": "Brandon Financial Command Center",
+  "short_name": "Finance Center",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070814",
+  "theme_color": "#070814",
+  "description": "Editable personal finance dashboard with net worth tracking.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

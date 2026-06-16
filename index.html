@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brandon Financial Command Center</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#070814">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{--bg:#070814;--purple:#7c3aed;--purple2:#a855f7;--green:#22c55e;--red:#ef4444;--gold:#f59e0b;--blue:#38bdf8;--text:#f9fafb;--muted:#a1a1aa;--border:rgba(255,255,255,.10)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(circle at top left,rgba(124,58,237,.35),transparent 35%),radial-gradient(circle at bottom right,rgba(56,189,248,.22),transparent 35%),var(--bg);min-height:100vh}
+.app{max-width:1180px;margin:0 auto;padding:24px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+h1{margin:0;font-size:clamp(28px,5vw,46px);letter-spacing:-1.5px}
+h2{margin:0 0 14px;font-size:20px}
+p{color:var(--muted);line-height:1.55}
+.pill,button{padding:10px 14px;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.06);color:var(--text);font-weight:700}
+button{cursor:pointer;background:linear-gradient(135deg,var(--purple),var(--purple2));border:0}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+.nav a{color:var(--text);text-decoration:none;padding:10px 13px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--border);font-size:14px}
+.grid{display:grid;gap:18px}.cards{grid-template-columns:repeat(5,1fr)}.two{grid-template-columns:1fr 1fr;margin-top:18px}.three{grid-template-columns:repeat(3,1fr);margin-top:18px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.035));border:1px solid var(--border);border-radius:24px;padding:20px;box-shadow:0 18px 60px rgba(0,0,0,.28);backdrop-filter:blur(16px)}
+.metric-label{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}.metric{font-size:30px;font-weight:850;margin-top:8px;letter-spacing:-.8px}
+.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.blue{color:var(--blue)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+label{color:var(--muted);font-size:13px;display:block;margin-bottom:6px}
+input,textarea{width:100%;padding:12px 13px;border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,.08);color:var(--text);outline:none;font-size:16px}
+input:focus,textarea:focus{border-color:var(--purple2);box-shadow:0 0 0 3px rgba(168,85,247,.18)}
+.bill{display:grid;grid-template-columns:1fr 120px 40px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)}
+.bill:last-child{border-bottom:0}.delete{background:rgba(239,68,68,.18);color:#fecaca;border:1px solid rgba(239,68,68,.35);padding:10px;border-radius:12px}
+.progress-wrap{height:13px;background:rgba(255,255,255,.10);border-radius:999px;overflow:hidden;margin:14px 0 8px}.progress{height:100%;width:0%;background:linear-gradient(90deg,var(--purple),var(--blue));border-radius:999px;transition:width .3s ease}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.secondary{background:rgba(255,255,255,.08);border:1px solid var(--border)}.note{color:var(--muted);font-size:14px}
+textarea{min-height:130px;resize:vertical}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.cards,.two,.three{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}.app{padding:16px}.row,.bill{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="topbar"><div><h1>Financial Command Center</h1><p>Editable budget app with saved inputs, net worth tracking, paycheck estimates, bills, and savings tracking.</p></div><div class="pill">Brandon Felder • Editable App</div></header>
+<nav class="nav"><a href="#overview">Overview</a><a href="#inputs">Inputs</a><a href="#bills">Bills</a><a href="#goals">Goals</a><a href="#transactions">Transactions</a></nav>
+<section id="overview" class="grid cards">
+<div class="card"><div class="metric-label">Monthly Net Income</div><div id="monthlyNet" class="metric green">$0.00</div></div>
+<div class="card"><div class="metric-label">Fixed Bills</div><div id="fixedBills" class="metric gold">$0.00</div></div>
+<div class="card"><div class="metric-label">Cash Left</div><div id="cashLeft" class="metric">$0.00</div></div>
+<div class="card"><div class="metric-label">Current Savings</div><div id="currentSavingsDisplay" class="metric blue">$0.00</div></div>
+<div class="card"><div class="metric-label">Net Worth</div><div id="netWorth" class="metric blue">$0.00</div></div>
+</section>
+<section class="grid two">
+<div id="inputs" class="card">
+<h2>Income, Savings & Net Worth Inputs</h2>
+<div class="row"><div><label>Hourly Rate</label><input id="hourlyRate" type="number" step="0.01"></div><div><label>Average Weekly Hours</label><input id="weeklyHours" type="number" step="0.01"></div></div>
+<div class="row"><div><label>Deduction Estimate %</label><input id="deductionPct" type="number" step="0.01"></div><div><label>Current Savings</label><input id="currentSavings" type="number" step="0.01"></div></div>
+<div class="row"><div><label>Savings Goal</label><input id="savingsGoal" type="number" step="0.01"></div><div><label>Extra Monthly Savings Target</label><input id="monthlySavingsTarget" type="number" step="0.01"></div></div>
+<div class="row"><div><label>Total Assets</label><input id="totalAssets" type="number" step="0.01"></div><div><label>Total Debt</label><input id="totalDebt" type="number" step="0.01"></div></div>
+<div class="actions"><button onclick="saveApp()">Save Changes</button><button class="secondary" onclick="resetApp()">Reset</button></div>
+</div>
+<div id="goals" class="card"><h2>$10,000 Savings Goal</h2><div class="progress-wrap"><div id="savingsProgress" class="progress"></div></div><p id="goalText" class="note"></p><h2 style="margin-top:18px">Paycheck Estimate</h2><p id="paycheckText" class="note"></p><h2 style="margin-top:18px">Net Worth Snapshot</h2><p id="netWorthText" class="note"></p></div>
+</section>
+<section class="grid two">
+<div id="bills" class="card"><h2>Monthly Bills</h2><div id="billList"></div><div class="row" style="margin-top:14px"><div><label>Bill Name</label><input id="newBillName" placeholder="Example: Insurance"></div><div><label>Amount</label><input id="newBillAmount" type="number" step="0.01" placeholder="0.00"></div></div><button onclick="addBill()">Add Bill</button></div>
+<div id="transactions" class="card"><h2>Transactions / Bank Import</h2><p class="note">Paste CSV-style transactions here. For real auto-sync, connect through Plaid, Tiller, or another secure banking provider.</p><textarea id="transactionsBox" placeholder="Date, Description, Category, Amount, Type"></textarea><div class="actions"><button onclick="saveApp()">Save Transactions</button><button class="secondary" onclick="exportData()">Export Data</button></div></div>
+</section>
+</main>
+<script>
+const defaults={hourlyRate:17,weeklyHours:40,deductionPct:20,currentSavings:0,savingsGoal:10000,monthlySavingsTarget:300,totalAssets:0,totalDebt:0,bills:[{name:"Rent",amount:1250},{name:"Car Payment",amount:0},{name:"Phone Bill",amount:170},{name:"Water Bill",amount:105},{name:"Utility Bill",amount:60},{name:"Gas Bill",amount:150}],transactions:""};
+let state=JSON.parse(localStorage.getItem("financeAppState")||"null")||structuredClone(defaults);
+state={...defaults,...state};
+function money(n){return Number(n||0).toLocaleString(undefined,{style:"currency",currency:"USD"})}
+function loadInputs(){["hourlyRate","weeklyHours","deductionPct","currentSavings","savingsGoal","monthlySavingsTarget","totalAssets","totalDebt"].forEach(id=>document.getElementById(id).value=state[id]||0);document.getElementById("transactionsBox").value=state.transactions||"";render()}
+function collectInputs(){["hourlyRate","weeklyHours","deductionPct","currentSavings","savingsGoal","monthlySavingsTarget","totalAssets","totalDebt"].forEach(id=>state[id]=Number(document.getElementById(id).value||0));state.transactions=document.getElementById("transactionsBox").value||""}
+function calc(){const regular=Math.min(state.weeklyHours,40)*state.hourlyRate;const overtime=Math.max(state.weeklyHours-40,0)*state.hourlyRate*1.5;const weeklyGross=regular+overtime;const weeklyNet=weeklyGross*(1-state.deductionPct/100);const monthlyNet=weeklyNet*52/12;const fixedBills=state.bills.reduce((s,b)=>s+Number(b.amount||0),0);const cashLeft=monthlyNet-fixedBills;const progress=state.savingsGoal>0?Math.min(state.currentSavings/state.savingsGoal*100,100):0;const netWorth=Number(state.totalAssets||0)-Number(state.totalDebt||0);return{weeklyGross,weeklyNet,monthlyNet,fixedBills,cashLeft,progress,netWorth}}
+function renderBills(){const list=document.getElementById("billList");list.innerHTML="";state.bills.forEach((bill,index)=>{const row=document.createElement("div");row.className="bill";row.innerHTML=`<input value="${bill.name}" onchange="updateBillName(${index},this.value)"><input type="number" step="0.01" value="${bill.amount}" onchange="updateBillAmount(${index},this.value)"><button class="delete" onclick="deleteBill(${index})">×</button>`;list.appendChild(row)})}
+function render(){const c=calc();document.getElementById("monthlyNet").textContent=money(c.monthlyNet);document.getElementById("fixedBills").textContent=money(c.fixedBills);const cash=document.getElementById("cashLeft");cash.textContent=money(c.cashLeft);cash.className="metric "+(c.cashLeft>=0?"green":"red");document.getElementById("currentSavingsDisplay").textContent=money(state.currentSavings);const nw=document.getElementById("netWorth");nw.textContent=money(c.netWorth);nw.className="metric "+(c.netWorth>=0?"blue":"red");document.getElementById("savingsProgress").style.width=c.progress+"%";document.getElementById("goalText").textContent=`${c.progress.toFixed(1)}% complete. Remaining: ${money(Math.max(state.savingsGoal-state.currentSavings,0))}. Weekly target for a 52-week goal: ${money(state.savingsGoal/52)}.`;document.getElementById("paycheckText").textContent=`Estimated weekly gross: ${money(c.weeklyGross)}. Estimated weekly net: ${money(c.weeklyNet)}. Estimated monthly net: ${money(c.monthlyNet)}.`;document.getElementById("netWorthText").textContent=`Assets: ${money(state.totalAssets)}. Debt: ${money(state.totalDebt)}. Net worth: ${money(c.netWorth)}.`;renderBills()}
+function saveApp(){collectInputs();localStorage.setItem("financeAppState",JSON.stringify(state));render()}
+function resetApp(){if(!confirm("Reset everything back to the starter numbers?"))return;state=structuredClone(defaults);saveApp();loadInputs()}
+function addBill(){const name=document.getElementById("newBillName").value.trim();const amount=Number(document.getElementById("newBillAmount").value||0);if(!name)return alert("Enter a bill name.");state.bills.push({name,amount});document.getElementById("newBillName").value="";document.getElementById("newBillAmount").value="";saveApp()}
+function updateBillName(i,v){state.bills[i].name=v;saveApp()} function updateBillAmount(i,v){state.bills[i].amount=Number(v||0);saveApp()} function deleteBill(i){state.bills.splice(i,1);saveApp()}
+function exportData(){collectInputs();const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="brandon-finance-data.json";a.click();URL.revokeObjectURL(url)}
+document.addEventListener("input",e=>{if(e.target.matches("input,textarea")){collectInputs();localStorage.setItem("financeAppState",JSON.stringify(state));render()}});
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js"))}
+loadInputs();
+</script>
+</body>
+</html>
